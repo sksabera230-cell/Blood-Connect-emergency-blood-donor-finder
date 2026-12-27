@@ -1,0 +1,8 @@
+body{background:#f2f3f5}.top{background:#a3101f;padding:.8rem 1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.top a:not(.btn){color:#fff;text-decoration:none}.brand{font-weight:700;margin-right:auto}
+.hero{background:#a3101f;color:#fff;padding:3rem 1.5rem;border-radius:4px 48px}.hero h1{max-width:18ch}
+.panel{background:#fff;border:1px solid #ddd;border-radius:8px;padding:1.2rem;margin-bottom:1rem}.narrow{max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem}
+.drop{display:inline-block;text-align:center;border:3px solid #a3101f;border-radius:0 50% 50% 50%;transform:none;padding:1rem;background:#fff}.drop b{display:block;color:#a3101f;font-size:1.4rem}
+.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:1rem}aside a{display:block;padding:.5rem;color:#a3101f}
+.item{border-top:1px solid #eee;padding:.6rem 0}@media(max-width:700px){.layout{grid-template-columns:1fr}}

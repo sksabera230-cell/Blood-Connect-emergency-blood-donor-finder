@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Someone near you needs blood today.</h1><p>Register as a donor, or raise a request and reach verified donors in your city.</p>
+<a class="btn btn-light" href="/register">Become a donor</a> <a class="btn btn-warning" href="/request">Request blood</a></section>
+<h2 class="h4 mt-4">Verified donors by blood group</h2><div class="tiles">{% for b in GROUPS %}<div class="drop"><b>{{b}}</b>{{stats.get(b,0)}}</div>{% endfor %}</div>
+{% if news %}<h2 class="h4 mt-4">Announcements</h2>{% for n in news %}<div class="panel">{{n.message}} <small>{{n.created}}</small></div>{% endfor %}{% endif %}
+{% endblock %}

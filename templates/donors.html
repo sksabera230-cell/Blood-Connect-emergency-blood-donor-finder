@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1 class="h3">Find blood donors</h1>
+<form class="row g-2 mb-3"><div class="col-md-2"><select class="form-select" name="group"><option value="">Any group</option>{% for b in GROUPS %}<option {{'selected' if request.args.group==b}}>{{b}}</option>{% endfor %}</select></div>
+<div class="col-md-3"><input class="form-control" name="city" placeholder="City" value="{{request.args.city}}"></div>
+<div class="col-md-3"><input class="form-control" name="area" placeholder="Area" value="{{request.args.area}}"></div>
+<label class="col-md-2"><input type="checkbox" name="available" value="1" {{'checked' if request.args.available}}> Available only</label><div class="col-md-2"><button class="btn btn-danger">Search</button></div></form>
+<div class="tiles">{% for d in rows %}<div class="panel"><span class="drop"><b>{{d.blood_group}}</b></span><h2 class="h5">{{d.name}}</h2><p>{{d.city}}<br>{{'Available' if d.available else 'Unavailable'}}</p><a href="/request">Request blood to contact</a></div>
+{% else %}<p>No verified donors match. Try another city or group.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+{% macro field(n,label,type='text',req=true) %}<label class="col-md-6">{{label}}<input class="form-control" name="{{n}}" type="{{type}}" value="{{request.form.get(n,'') if type!='password' else ''}}" {{'required' if req}}></label>{% endmacro %}
+{% macro group() %}<label class="col-md-6">Blood group<select class="form-select" name="blood_group" required><option value="">Choose</option>{% for b in GROUPS %}<option>{{b}}</option>{% endfor %}</select></label>{% endmacro %}
+<form method="post" class="panel row g-3 mx-auto narrow"><input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+{% if page=='register' %}<h1 class="h3">Register as a donor</h1>
+{{field('name','Full name')}}{{field('email','Email','email')}}{{field('mobile','Mobile number','tel')}}{{field('password','Password','password')}}
+{{field('city','City')}}{{field('address','Area and address')}}{{field('dob','Date of birth','date')}}{{group()}}
+<label class="col-md-6">Gender (optional)<select class="form-select" name="gender"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+<label><input type="checkbox" name="consent"> Share my mobile number with a requester after I accept their request</label>
+{% elif page=='request' %}<h1 class="h3">Emergency blood request</h1>
+{{field('patient','Patient name')}}{{group()}}{{field('units','Units required','number')}}
+<label class="col-md-6">Hospital name<input class="form-control" name="hospital" list="hs" required><datalist id="hs">{% for h in hospitals %}<option value="{{h.name}}">{{h.city}}</option>{% endfor %}</datalist></label>
+{{field('city','Hospital city')}}{{field('location','Hospital location')}}<a id="map" target="_blank" rel="noopener" href="https://www.openstreetmap.org">Check location on OpenStreetMap</a>
+{{field('contact','Contact person')}}{{field('phone','Contact phone','tel')}}{{field('needed','Required date','date')}}
+<label>Emergency description<textarea class="form-control" name="description" required></textarea></label>
+{% else %}<h1 class="h3">{{'Admin log in' if page=='admin' else 'Log in'}}</h1>{{field('email','Email','email')}}{{field('password','Password','password')}}{% endif %}
+<div><button class="btn btn-danger">{{'Create account' if page=='register' else 'Send request' if page=='request' else 'Log in'}}</button></div></form>{% endblock %}

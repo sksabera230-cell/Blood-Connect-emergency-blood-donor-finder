@@ -1,0 +1,1 @@
+{% macro post(url,label,cls='btn-outline-danger') %}<form method="post" action="{{url}}" class="d-inline"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="btn btn-sm {{cls}}">{{label}}</button></form>{% endmacro %}
